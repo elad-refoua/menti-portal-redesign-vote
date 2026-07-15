@@ -34,11 +34,20 @@
   .cap{padding:12px 16px 15px;border-top:1px solid #efe6db;background:#fffdfb}
   .cap b{font-size:15px;color:#2c2620}
   .cap span{display:block;font-size:12.5px;color:#84766a;margin-top:3px;line-height:1.55}
+  /* --- voting (blue ring like the picker) --- */
+  .cell{cursor:pointer}
+  .cell.voted{box-shadow:0 0 0 3px #2f6fed, 0 10px 26px rgba(47,111,237,.22)}
+  .cell.voted .num{background:#2f6fed;box-shadow:0 2px 6px rgba(47,111,237,.5)}
+  .votes{position:absolute;top:12px;inset-inline-end:12px;z-index:6;display:inline-flex;align-items:baseline;gap:4px;background:rgba(255,255,255,.93);backdrop-filter:blur(4px);border:1px solid #e6ddd2;border-radius:999px;padding:3px 11px;font-weight:800;font-size:14px;color:#2f6fed;box-shadow:0 2px 6px rgba(60,40,25,.1);min-width:30px;justify-content:center}
+  .votes small{font-weight:600;color:#9a8c7e;font-size:10px}
+  .cell.voted .votes{border-color:#9ab8f5}
+  .you{display:none;margin-top:7px;font-size:12.5px;font-weight:800;color:#2f6fed}
+  .cell.voted .you{display:block}
 
   /* ---------- base phone / chat ---------- */
   .phone{height:420px;display:flex;flex-direction:column;font-size:13px;position:relative;overflow:hidden}
   .ph-head{display:flex;align-items:center;gap:9px;padding:12px 14px 12px 46px;border-bottom:1px solid var(--line);position:relative;z-index:2}
-  .ava{width:34px;height:34px;border-radius:50%;flex:none;background:url("noa.jpg") center 26%/cover, #e9c6a8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .ava{width:40px;height:40px;border-radius:50%;flex:none;background:url("noa.jpg") center 28%/cover, #e9c6a8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
   .who{flex:1;min-width:0}.who b{display:block;font-size:13.5px;line-height:1.1;color:var(--ink)}.who small{color:var(--ink-soft);font-size:11px}
   .pill{font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:999px;padding:4px 10px;white-space:nowrap}
   .msgs{flex:1;padding:14px;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative;z-index:1}
@@ -108,12 +117,12 @@
   <div class="hero">
     <div class="kick">MENTI · פורטל האימון</div>
     <h1>אנחנו מעצבים מחדש את הפורטל — <em>נשמח לדעתכם</em></h1>
-    <p>לפניכם 10 כיווני עיצוב אפשריים למסך השיחה (זה הלב של החוויה). כולם באותה זהות חמימה של MENTI, רק בשפה ויזואלית שונה. עברו, ותגידו איזה מספר הכי דיבר אליכם.</p>
-    <div class="how">👀 מציצים · <b>כותבים בקבוצה את המספר/ים שאהבתם</b> · תודה 🙏</div>
+    <p>לפניכם 10 כיווני עיצוב אפשריים למסך השיחה (זה הלב של החוויה). כולם באותה זהות חמימה של MENTI, רק בשפה ויזואלית שונה. עברו, ולחצו על הכיוון שהכי דיבר אליכם — אפשר לשנות בכל רגע.</p>
+    <div class="how">👀 מציצים · <b>לוחצים על הכיוון האהוב</b> · ✔️ ההצבעה נשמרת אוטומטית</div>
   </div>
 
   <div class="grid" id="grid"></div>
-  <div class="footer">איזה כיוון הכי מתאים ל‑MENTI? ✍️ כתבו את <b>המספר</b> בקבוצה — גם משפט למה יעזור מאוד.</div>
+  <div class="footer">👆 לחצו על הכיוון שהכי אהבתם — ההצבעה נספרת מיד · <b id="total">0</b> הצביעו עד כה · אפשר גם לכתוב בקבוצה למה 🙏</div>
 
 <script>
   var DIRS = [
@@ -131,14 +140,35 @@
   var CHAT = '<div class="ph-head"><div class="ava"></div><div class="who"><b>נועה</b><small>בת 8 · מדברת</small></div><span class="pill">סיום ✓</span></div>'+
     '<div class="msgs"><div class="b bot">אני לא רוצה ללכת היום לבית ספר.</div><div class="b me">אני שומע שקשה לך. מה קורה?</div><div class="b bot">כולם צוחקים עליי בהפסקה.</div></div>'+
     '<div class="inbar"><div class="box">כתוב תשובה…</div><div class="send"></div></div>';
+  var API = "https://menti-vote.elad-refoua.workers.dev";
+  var VID = localStorage.getItem('menti_vote_id');
+  if(!VID){ VID='v'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('menti_vote_id',VID); }
+  var myPick = parseInt(localStorage.getItem('menti_vote_pick')||'0',10);
   var g = document.getElementById('grid');
+  var cells = [];
   DIRS.forEach(function(d,i){
-    var cell = document.createElement('div');
-    cell.className = 'cell';
-    cell.innerHTML = '<div class="num">'+(i+1)+'</div><div class="phone '+d[0]+'">'+CHAT+'</div>'+
-      '<div class="cap"><b>'+(i+1)+'. '+d[1]+'</b><span>'+d[2]+'</span></div>';
-    g.appendChild(cell);
+    var n=i+1;
+    var cell=document.createElement('div');
+    cell.className='cell'+(myPick===n?' voted':'');
+    cell.innerHTML='<div class="num">'+n+'</div>'+
+      '<div class="votes" id="v'+n+'">–</div>'+
+      '<div class="phone '+d[0]+'">'+CHAT+'</div>'+
+      '<div class="cap"><b>'+n+'. '+d[1]+'</b><span>'+d[2]+'</span><div class="you">✓ זו הבחירה שלך</div></div>';
+    cell.addEventListener('click',function(){ vote(n); });
+    g.appendChild(cell); cells.push(cell);
   });
+  function render(t){
+    var c=(t&&t.counts)||{};
+    for(var n=1;n<=10;n++){ var el=document.getElementById('v'+n); if(el){ el.innerHTML=(c[n]||0)+' <small>קולות</small>'; } }
+    var tot=document.getElementById('total'); if(tot) tot.textContent=(t&&t.total)||0;
+  }
+  function highlight(){ for(var i=0;i<cells.length;i++){ cells[i].classList.toggle('voted', myPick===(i+1)); } }
+  function vote(n){
+    myPick=n; localStorage.setItem('menti_vote_pick',String(n)); highlight();
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dir:n,voter:VID})})
+      .then(function(r){return r.json();}).then(render).catch(function(){});
+  }
+  fetch(API).then(function(r){return r.json();}).then(render).catch(function(){});
 </script>
 </body>
 </html>
