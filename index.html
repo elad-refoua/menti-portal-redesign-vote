@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>MENTI · עיצוב מחדש לפורטל — נשמח לדעתכם</title>
+<meta name="theme-color" content="#c4785a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Heebo:wght@300;400;500;700&family=Noto+Sans+Hebrew:wght@300;400;500;700&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8f5f1; --accent:#c4785a; --accent-deep:#a9603f; --success:#5c7c6e;
+    --ink:#3d3229; --ink-soft:#6b5d52; --line:#e5ded6; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#efe9e1;color:var(--ink);font-family:'Heebo',system-ui,sans-serif;line-height:1.5}
+
+  .hero{padding:30px 22px 22px;text-align:center;background:
+     radial-gradient(120% 90% at 50% -10%, #fbf7f1 0, #f0e7db 70%, #ebe1d4 100%);border-bottom:1px solid #e6dccd}
+  .hero .kick{font-size:12px;font-weight:700;letter-spacing:.14em;color:#a9603f;text-transform:uppercase}
+  .hero h1{margin:8px 0 0;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(24px,6vw,34px);color:#2c2620;line-height:1.15}
+  .hero h1 em{font-style:italic;color:var(--accent-deep)}
+  .hero p{margin:12px auto 0;max-width:60ch;color:#5f5348;font-size:15px}
+  .how{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:#fff;border:1px solid #e6dccd;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#7a3f28;box-shadow:0 2px 8px rgba(122,63,40,.08)}
+  .how b{color:var(--accent-deep)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding:22px 20px 90px;max-width:1400px;margin:0 auto}
+  .cell{position:relative;background:#fff;border:1px solid #e6ddd2;border-radius:20px;overflow:hidden;box-shadow:0 2px 10px rgba(60,40,25,.07);transition:transform .18s ease, box-shadow .18s ease}
+  @media (prefers-reduced-motion:no-preference){.cell:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(60,40,25,.12)}}
+  .num{position:absolute;top:12px;inset-inline-start:12px;z-index:6;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(169,96,63,.4)}
+  .cap{padding:12px 16px 15px;border-top:1px solid #efe6db;background:#fffdfb}
+  .cap b{font-size:15px;color:#2c2620}
+  .cap span{display:block;font-size:12.5px;color:#84766a;margin-top:3px;line-height:1.55}
+
+  /* ---------- base phone / chat ---------- */
+  .phone{height:420px;display:flex;flex-direction:column;font-size:13px;position:relative;overflow:hidden}
+  .ph-head{display:flex;align-items:center;gap:9px;padding:12px 14px 12px 46px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+  .ava{width:34px;height:34px;border-radius:50%;flex:none;background:url("noa.jpg") center 26%/cover, #e9c6a8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .who{flex:1;min-width:0}.who b{display:block;font-size:13.5px;line-height:1.1;color:var(--ink)}.who small{color:var(--ink-soft);font-size:11px}
+  .pill{font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .msgs{flex:1;padding:14px;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative;z-index:1}
+  .b{max-width:80%;padding:9px 12px;line-height:1.5;border-radius:15px}
+  .bot{align-self:flex-start;background:#f2ebe2;color:var(--ink);border-bottom-inline-start-radius:5px}
+  .me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-inline-end-radius:5px}
+  .inbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);position:relative;z-index:2}
+  .inbar .box{flex:1;background:#f4eee6;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#a89c8e;font-size:12px}
+  .send{width:34px;height:34px;border-radius:50%;flex:none;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}.send::before{content:"‹"}
+
+  /* D1 Warm Paper */
+  .d1 .phone{background:#f7f2ea}
+  .d1 .phone::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:radial-gradient(circle at 20% 15%,rgba(196,120,90,.05),transparent 40%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.35'/></svg>")}
+  .d1 .bot{background:#fffdf8;box-shadow:0 1px 2px rgba(122,63,40,.08)}
+  /* D2 Watercolor Bloom */
+  .d2 .phone{background:#f8f4ef}
+  .d2 .phone::before{content:"";position:absolute;inset:-10%;pointer-events:none;filter:blur(22px);opacity:.5;background:radial-gradient(circle at 15% 20%,#e9b892 0,transparent 34%),radial-gradient(circle at 85% 30%,#a9c3b3 0,transparent 34%),radial-gradient(circle at 60% 90%,#e7b7a0 0,transparent 40%)}
+  .d2 .ava{box-shadow:0 0 0 3px rgba(233,184,146,.5),0 0 0 5px rgba(255,255,255,.7)}
+  .d2 .bot{background:rgba(255,255,255,.82);backdrop-filter:blur(3px)}
+  /* D3 Editorial Serif */
+  .d3 .phone{background:#f9f6f1}.d3 .who b{font-family:'Fraunces',serif;font-weight:600;font-size:15px}
+  .d3 .bot{background:transparent;border-inline-start:2px solid var(--accent);border-radius:0;padding-inline-start:11px;font-family:'Fraunces',serif;font-size:14px;color:#37302a}
+  .d3 .me{border-radius:3px}.d3 .msgs{gap:14px}
+  /* D4 Linen & Terracotta */
+  .d4 .ph-head{background:linear-gradient(180deg,#c4785a,#b56b4d);border-bottom:none}
+  .d4 .who b,.d4 .who small{color:#fff}.d4 .who small{opacity:.85}
+  .d4 .pill{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4)}.d4 .ava{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+  .d4 .phone{background:repeating-linear-gradient(45deg,#f4ece1 0 2px,#f1e8dc 2px 4px)}
+  .d4 .bot{background:#fffaf3;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  /* D5 Soft Clay */
+  .d5 .phone{background:#f1ebe3}
+  .d5 .bot{background:#f4eee6;box-shadow:-3px -3px 6px rgba(255,255,255,.9),3px 3px 7px rgba(150,120,95,.22);border-radius:16px}
+  .d5 .me{box-shadow:3px 3px 7px rgba(150,90,60,.28);border-radius:16px}
+  .d5 .box{box-shadow:inset 2px 2px 5px rgba(150,120,95,.2),inset -2px -2px 5px rgba(255,255,255,.8);border:none}
+  .d5 .send{box-shadow:3px 3px 6px rgba(150,90,60,.3)}.d5 .ava{box-shadow:3px 3px 7px rgba(150,120,95,.3)}
+  /* D6 Quiet Minimal */
+  .d6 .phone{background:#faf8f4}.d6 .ph-head{border-bottom:1px solid #eee7dd}.d6 .ava{width:26px;height:26px}
+  .d6 .bot{background:transparent;padding-inline:0;color:#463c33}
+  .d6 .bot+.bot{border-top:1px solid #eee7dd;padding-top:9px;border-radius:0}
+  .d6 .me{background:#efe6dd;color:#3d3229;border-radius:13px}.d6 .msgs{gap:11px}
+  .d6 .send{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  /* D7 Portrait-forward */
+  .d7 .phone{background:#f7f2ec}
+  .d7 .ph-head{flex-direction:column;gap:6px;padding:16px 14px 12px;text-align:center;background:linear-gradient(180deg,#f0e4d8,#f7f2ec);border-bottom:none}
+  .d7 .ava{width:60px;height:60px;box-shadow:0 4px 14px rgba(169,96,63,.28),0 0 0 4px #fff}
+  .d7 .who{flex:none}.d7 .who b{font-family:'Fraunces',serif;font-size:17px}
+  .d7 .pill{position:absolute;top:12px;inset-inline-end:12px}
+  .d7 .bot{background:#fff;box-shadow:0 1px 3px rgba(120,80,55,.1)}
+  /* D8 Sage & Cream */
+  .d8{--accent:#5c7c6e}.d8 .phone{background:#f4f6f1}.d8 .ph-head{background:#eef2ea}
+  .d8 .bot{background:#fff;box-shadow:0 1px 2px rgba(60,90,75,.09)}.d8 .me{background:#5c7c6e}
+  .d8 .pill{background:#c4785a}.d8 .send{background:#5c7c6e}
+  /* D9 Intimate */
+  .d9 .phone{background:#f9f3ec}.d9{font-family:'Assistant',sans-serif}.d9 .who b{font-family:'Assistant',sans-serif;font-weight:700}
+  .d9 .bot{background:#fff;border-radius:18px 18px 18px 6px;box-shadow:0 2px 8px rgba(180,120,90,.12)}
+  .d9 .me{border-radius:18px 18px 6px 18px}.d9 .b{padding:10px 14px}.d9 .box{border-radius:18px}
+  /* D10 Framed Gallery */
+  .d10 .phone{background:#f6f0e8}.d10 .ava{border-radius:50% / 55%;box-shadow:0 0 0 3px #fff,0 0 0 4px #d9c3ab}
+  .d10 .bot{background:#fffdf9;border:1px solid #e7d9c6;border-radius:6px;box-shadow:2px 3px 0 rgba(200,170,135,.25)}
+  .d10 .me{border:1px solid var(--accent-deep);border-radius:6px}.d10 .ph-head{border-bottom:1px dashed #d9c3ab}
+
+  .footer{position:fixed;bottom:0;inset-inline:0;background:rgba(255,253,251,.94);backdrop-filter:blur(8px);border-top:1px solid #e6dccd;padding:12px 18px calc(12px + env(safe-area-inset-bottom));text-align:center;font-size:14px;font-weight:600;color:#5f5348;z-index:20}
+  .footer b{color:var(--accent-deep)}
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="kick">MENTI · פורטל האימון</div>
+    <h1>אנחנו מעצבים מחדש את הפורטל — <em>נשמח לדעתכם</em></h1>
+    <p>לפניכם 10 כיווני עיצוב אפשריים למסך השיחה (זה הלב של החוויה). כולם באותה זהות חמימה של MENTI, רק בשפה ויזואלית שונה. עברו, ותגידו איזה מספר הכי דיבר אליכם.</p>
+    <div class="how">👀 מציצים · <b>כותבים בקבוצה את המספר/ים שאהבתם</b> · תודה 🙏</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="footer">איזה כיוון הכי מתאים ל‑MENTI? ✍️ כתבו את <b>המספר</b> בקבוצה — גם משפט למה יעזור מאוד.</div>
+
+<script>
+  var DIRS = [
+    ["d1","נייר חם","גרעין‑נייר עדין, בועות קרם עם צל חמים. תחושת מכתב ומרחב שקט."],
+    ["d2","משיכת מכחול","כתמי אקוורל רכים ברקע, הילה ציורית סביב הדיוקן. אמנותי."],
+    ["d3","מגזין (Fraunces)","סריף אלגנטי לדברי הדמות, קו‑צד דק במקום בועה, הרבה אוויר. מתוחכם."],
+    ["d4","פשתן וטרהקוטה","רקע פשתן ארוג + פס‑כותרת טרהקוטה. חדר טיפול חמים וטקטילי."],
+    ["d5","חימר רך","צללים רכים ומעוגלים, הכל כריתי ונעים. נגיש וידידותי."],
+    ["d6","מינימל שקט","הרבה אוויר, קווים דקים במקום בועות. רגוע ונקי אך חם."],
+    ["d7","דיוקן במרכז","דיוקן גדול בראש המסך — הדמות ‘נוכחת’. מפגש אנושי אמיתי."],
+    ["d8","מרווה וקרם","ירוק‑מרווה כצבע מוביל לצד הטרהקוטה. רוגע בוטני ומרפא."],
+    ["d9","אינטימי","טיפוגרפיה רכה, בועות עגולות עם ‘זנב’, צל חמים. אישי וקרוב."],
+    ["d10","גלריה ממוסגרת","בועות ככרטיסים ממוסגרים, דיוקן בסגלגל. מלאכת‑יד ומוזיאלי."]
+  ];
+  var CHAT = '<div class="ph-head"><div class="ava"></div><div class="who"><b>נועה</b><small>בת 8 · מדברת</small></div><span class="pill">סיום ✓</span></div>'+
+    '<div class="msgs"><div class="b bot">אני לא רוצה ללכת היום לבית ספר.</div><div class="b me">אני שומע שקשה לך. מה קורה?</div><div class="b bot">כולם צוחקים עליי בהפסקה.</div></div>'+
+    '<div class="inbar"><div class="box">כתוב תשובה…</div><div class="send"></div></div>';
+  var g = document.getElementById('grid');
+  DIRS.forEach(function(d,i){
+    var cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.innerHTML = '<div class="num">'+(i+1)+'</div><div class="phone '+d[0]+'">'+CHAT+'</div>'+
+      '<div class="cap"><b>'+(i+1)+'. '+d[1]+'</b><span>'+d[2]+'</span></div>';
+    g.appendChild(cell);
+  });
+</script>
+</body>
+</html>
