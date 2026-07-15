@@ -157,18 +157,25 @@
     cell.addEventListener('click',function(){ vote(n); });
     g.appendChild(cell); cells.push(cell);
   });
-  function render(t){
-    var c=(t&&t.counts)||{};
-    for(var n=1;n<=10;n++){ var el=document.getElementById('v'+n); if(el){ el.innerHTML=(c[n]||0)+' <small>קולות</small>'; } }
-    var tot=document.getElementById('total'); if(tot) tot.textContent=(t&&t.total)||0;
+  var counts={}; for(var k=1;k<=10;k++) counts[k]=0;
+  function paint(){
+    for(var n=1;n<=10;n++){ var el=document.getElementById('v'+n); if(el){ el.innerHTML=(counts[n]||0)+' <small>קולות</small>'; } }
+    var s=0; for(var m=1;m<=10;m++) s+=counts[m]||0;
+    var tot=document.getElementById('total'); if(tot) tot.textContent=s;
   }
+  function render(t){ if(t&&t.counts){ for(var n=1;n<=10;n++) counts[n]=t.counts[n]||0; paint(); } }
   function highlight(){ for(var i=0;i<cells.length;i++){ cells[i].classList.toggle('voted', myPick===(i+1)); } }
   function vote(n){
-    myPick=n; localStorage.setItem('menti_vote_pick',String(n)); highlight();
+    if(myPick===n) return;
+    if(myPick>=1 && counts[myPick]>0) counts[myPick]--;   // optimistic: move my vote
+    counts[n]=(counts[n]||0)+1;
+    myPick=n; localStorage.setItem('menti_vote_pick',String(n));
+    highlight(); paint();
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dir:n,voter:VID})})
       .then(function(r){return r.json();}).then(render).catch(function(){});
   }
-  fetch(API).then(function(r){return r.json();}).then(render).catch(function(){});
+  function load(){ fetch(API,{cache:'no-store'}).then(function(r){return r.json();}).then(render).catch(function(){}); }
+  load(); setInterval(load, 12000);
 </script>
 </body>
 </html>
